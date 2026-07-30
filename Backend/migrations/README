@@ -1,0 +1,6 @@
+# Hand-written SQL migrations live here.
+#
+# Naming: NNNN_description.up.sql and (optionally) NNNN_description.down.sql
+# Example: 0001_create_organizations.up.sql
+#
+# Applied in filename order. Run with `npm run migrate:up`.

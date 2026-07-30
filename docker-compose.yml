@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: loopin-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: loopin
+      POSTGRES_PASSWORD: loopin_dev_password
+      POSTGRES_DB: loopin
+    # Host port is 5433 to avoid colliding with a natively installed Postgres
+    # on the default 5432. The container still listens on 5432 internally.
+    ports:
+      - "5433:5432"
+    volumes:
+      - loopin-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loopin -d loopin"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  loopin-postgres-data:
